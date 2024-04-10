@@ -30,7 +30,10 @@ def thread_ulimit():
     (x, y) = resource.getrlimit(resource.RLIMIT_NPROC)
     resource.setrlimit(
         resource.RLIMIT_NPROC,
-        (x - 1000, y)
+        (2048, y)
+    )
+    print("\nProcess limit after fixture: {}\n".format(
+        resource.getrlimit(resource.RLIMIT_NPROC))
     )
     yield
     resource.setrlimit(resource.RLIMIT_NPROC, (x, y))

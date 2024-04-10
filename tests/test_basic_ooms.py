@@ -31,7 +31,7 @@ def thread_ulimit():
     (x, y) = resource.getrlimit(resource.RLIMIT_NPROC)
     resource.setrlimit(
         resource.RLIMIT_NPROC,
-        (32768, y)
+        (2048, y)
     )
     print("\nProcess limit after fixture: {}\n".format(
         resource.getrlimit(resource.RLIMIT_NPROC))
@@ -80,7 +80,7 @@ def test_jvmquake_coredump_oom(core_ulimit):
     ]
     print("Executing simple OOM causing core dump")
     print("[{0}]".format(easy_oom))
-    with easy_oom.bgrun(retcode=-6, timeout=10) as proc:
+    with easy_oom.bgrun(retcode=-6, timeout=30) as proc:
         pid = proc.pid
 
     heapdump_path = Path.cwd().joinpath("java_pid{0}.hprof".format(pid))

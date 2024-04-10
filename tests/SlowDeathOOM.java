@@ -22,7 +22,7 @@ public final class SlowDeathOOM
     public static void main(String[] args)
     {
         List<Object> list = new ArrayList<>();
-        double cmfZone = 0.80 * Runtime.getRuntime().maxMemory();
+        double cmfZone = 0.90 * Runtime.getRuntime().maxMemory();
         System.out.println(String.format(
             "triggering OutOfMemory by allocating %.2f bytes",
             cmfZone

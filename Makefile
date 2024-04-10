@@ -68,35 +68,35 @@ test_bionic_openjdk11: JAVA_VERSION=11
 test_bionic_openjdk11: TEST_NAME=test_bionic_openjdk11
 test_bionic_openjdk11: test_ubuntu_with_openjdk
 
-test_focal_openjdk8: UBUNTU_VERSION=20.04
-test_focal_openjdk8: JAVA_VERSION=8
-test_focal_openjdk8: TEST_NAME=test_focal_openjdk8
-test_focal_openjdk8: test_ubuntu_with_openjdk
+test_jammy_openjdk8: UBUNTU_VERSION=22.04
+test_jammy_openjdk8: JAVA_VERSION=8
+test_jammy_openjdk8: TEST_NAME=test_jammy_openjdk8
+test_jammy_openjdk8: test_ubuntu_with_openjdk
 
-test_focal_openjdk11: UBUNTU_VERSION=20.04
-test_focal_openjdk11: JAVA_VERSION=11
-test_focal_openjdk11: TEST_NAME=test_focal_openjdk11
-test_focal_openjdk11: test_ubuntu_with_openjdk
+test_jammy_openjdk11: UBUNTU_VERSION=22.04
+test_jammy_openjdk11: JAVA_VERSION=11
+test_jammy_openjdk11: TEST_NAME=test_jammy_openjdk11
+test_jammy_openjdk11: test_ubuntu_with_openjdk
 
 test_ubuntu_with_openjdk: build_deb_in_docker
 	docker build -f dockerfiles/test/Dockerfile.ubuntu --build-arg UBUNTU_VERSION=$(UBUNTU_VERSION) --build-arg JAVA_VERSION=$(JAVA_VERSION) . -t jolynch/jvmquake:$(TEST_NAME)
 	docker build -f dockerfiles/test/Dockerfile.ubuntu.minimal --build-arg UBUNTU_VERSION=$(UBUNTU_VERSION) --build-arg JAVA_VERSION=$(JAVA_VERSION) . -t jolynch/jvmquake:$(TEST_NAME)_minimal
 	# Check that the .so works
-	docker run -e JAVA_MAJOR_VERSION=$(JAVA_VERSION) --rm -v $(shell pwd)/build/:/work/build/ jolynch/jvmquake:$(TEST_NAME)
+	docker run -e JAVA_MAJOR_VERSION=$(JAVA_VERSION) --ulimit nproc=32768:32768 --rm -v $(shell pwd)/build/:/work/build/ jolynch/jvmquake:$(TEST_NAME)
 	# Check that the debian works
-	docker run -e JAVA_MAJOR_VERSION=$(JAVA_VERSION) --rm -v $(shell pwd)/dist/:/work/dist/ jolynch/jvmquake:$(TEST_NAME)_minimal
+	docker run -e JAVA_MAJOR_VERSION=$(JAVA_VERSION) --ulimit nproc=32768:32768 --rm -v $(shell pwd)/dist/:/work/dist/ jolynch/jvmquake:$(TEST_NAME)_minimal
 
 test_ubuntu_with_zulu: build_deb_in_docker
 	docker build -f dockerfiles/test/Dockerfile.ubuntu.zulu --build-arg UBUNTU_VERSION=$(UBUNTU_VERSION) --build-arg JAVA_VERSION=$(JAVA_VERSION) . -t jolynch/jvmquake:$(TEST_NAME)
 	docker build -f dockerfiles/test/Dockerfile.ubuntu.zulu.minimal --build-arg UBUNTU_VERSION=$(UBUNTU_VERSION) --build-arg JAVA_VERSION=$(JAVA_VERSION) . -t jolynch/jvmquake:$(TEST_NAME)_minimal
 	# Check that the .so works
-	docker run -e JAVA_MAJOR_VERSION=$(JAVA_VERSION) --rm -v $(shell pwd)/build/:/work/build/ jolynch/jvmquake:$(TEST_NAME)
+	docker run -e JAVA_MAJOR_VERSION=$(JAVA_VERSION) --ulimit nproc=32768:32768 --rm -v $(shell pwd)/build/:/work/build/ jolynch/jvmquake:$(TEST_NAME)
 	# Check that the debian works
-	docker run -e JAVA_MAJOR_VERSION=$(JAVA_VERSION) --rm -v $(shell pwd)/dist/:/work/dist/ jolynch/jvmquake:$(TEST_NAME)_minimal
+	docker run -e JAVA_MAJOR_VERSION=$(JAVA_VERSION) --ulimit nproc=32768:32768 --rm -v $(shell pwd)/dist/:/work/dist/ jolynch/jvmquake:$(TEST_NAME)_minimal
 
 
 # CentOS builds just test with the .so file
 
 test_centos7_openjdk8: build_in_docker
 	docker build -f dockerfiles/test/Dockerfile.centos --build-arg CENTOS_VERSION=7 --build-arg JAVA_VERSION=1.8.0 . -t jolynch/jvmquake:$@
-	docker run --rm -v $(shell pwd)/build/:/work/build/ jolynch/jvmquake:$@
+	docker run -e JAVA_MAJOR_VERSION=8 --ulimit nproc=32768:32768 --rm -v $(shell pwd)/build/:/work/build/ jolynch/jvmquake:$@
