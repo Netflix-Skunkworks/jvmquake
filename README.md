@@ -1,4 +1,4 @@
-[![Build Status](https://travis-ci.com/Netflix-Skunkworks/jvmquake.svg?branch=master)](https://travis-ci.com/Netflix-Skunkworks/jvmquake)
+![Build Status](https://github.com/Netflix-Skunkworks/jvmquake/actions/workflows/ci.yml/badge.svg)
 
 # `jvmquake`
 A JVMTI agent that attaches to your JVM and automatically signals and kills it
@@ -185,8 +185,7 @@ specification. In practice I find the same `.so` works fine with Java 8, 9, 11
 and I imagine it will work until Java changes the spec.
 
 See [Testing](#Testing) for the full set of platforms that we test against.
-
-[![Build Status](https://travis-ci.org/Netflix-Skunkworks/jvmquake.svg?branch=master)](https://travis-ci.org/Netflix-Skunkworks/jvmquake)
+![Build Status](https://github.com/Netflix-Skunkworks/jvmquake/actions/workflows/ci.yml/badge.svg)
 
 ## How to Use the Agent
 Once you have the agent library, run your java program with `agentpath` or `agentlib`
@@ -273,8 +272,8 @@ handles.
 
 ## Automated Tests
 
-We currently [test](.travis.yml) every commit and the released `.so` generated
-with OpenJDK 8 against the following platforms:
+We currently [test](.github/workflows/ci.yml) every commit and the released
+`.so` generated with OpenJDK 8 against the following platforms:
 
 * Ubuntu Xenial with OpenJDK8
 * Ubuntu Bionic with OpenJDK8
@@ -285,4 +284,4 @@ with OpenJDK 8 against the following platforms:
 * Ubuntu Focal with OpenJDK11
 * Centos7 with OpenJDK8
 
-[![Build Status](https://travis-ci.org/Netflix-Skunkworks/jvmquake.svg?branch=master)](https://travis-ci.org/Netflix-Skunkworks/jvmquake)
+![Build Status](https://github.com/Netflix-Skunkworks/jvmquake/actions/workflows/ci.yml/badge.svg)

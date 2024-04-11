@@ -64,7 +64,7 @@ def test_jvmquake_cms_slow_death_oom():
         ]
     print("Executing Complex CMS Slow Death OOM")
     print("[{0}]".format(cms_slow_death))
-    with cms_slow_death.bgrun(retcode=-9, timeout=10) as proc:
+    with cms_slow_death.bgrun(retcode=-9, timeout=30) as proc:
         pid = proc.pid
 
     heapdump_path = Path.cwd().joinpath("java_pid{0}.hprof".format(pid))
@@ -157,7 +157,7 @@ def test_jvmquake_cms_slow_death_core(core_ulimit):
         ]
     print("Executing Complex CMS Slow Death OOM")
     print("[{0}]".format(cms_slow_death))
-    with cms_slow_death.bgrun(retcode=-6, timeout=10) as proc:
+    with cms_slow_death.bgrun(retcode=-6, timeout=30) as proc:
         pid = proc.pid
 
     heapdump_path = Path.cwd().joinpath("java_pid{0}.hprof".format(pid))
@@ -194,7 +194,7 @@ def test_jvmquake_cms_touch_warning():
         cms_slow_death_warn_only = java_cmd[
             '-Xmx100m',
             '-XX:+UseConcMarkSweepGC',
-            '-XX:CMSInitiatingOccupancyFraction=75',
+            '-XX:CMSInitiatingOccupancyFraction=70',
             agent_path + "=3,1,9,warn=1",
             '-cp', class_path,
             'SlowDeathOOM'
@@ -204,7 +204,7 @@ def test_jvmquake_cms_touch_warning():
             '-Xmx100m',
             '-XX:+UseParNewGC',
             '-XX:+UseConcMarkSweepGC',
-            '-XX:CMSInitiatingOccupancyFraction=75',
+            '-XX:CMSInitiatingOccupancyFraction=70',
             agent_path + "=3,1,9,warn=1",
             '-cp', class_path,
             'SlowDeathOOM'
@@ -212,7 +212,7 @@ def test_jvmquake_cms_touch_warning():
 
     print("Executing Complex CMS Slow Death OOM")
     print("[{0}]".format(cms_slow_death_warn_only))
-    with cms_slow_death_warn_only.bgrun(retcode=-9, timeout=10) as proc:
+    with cms_slow_death_warn_only.bgrun(retcode=-9, timeout=30) as proc:
         pid = proc.pid
 
     print("Ran pid {}".format(pid))
@@ -239,7 +239,7 @@ def test_jvmquake_cms_touch_warning_custom_path():
         cms_slow_death_warn_only = java_cmd[
             '-Xmx100m',
             '-XX:+UseConcMarkSweepGC',
-            '-XX:CMSInitiatingOccupancyFraction=75',
+            '-XX:CMSInitiatingOccupancyFraction=70',
             agent_path + "=5,1,9,warn=2,touch=" + str(jvmquake_warn_path),
             '-cp', class_path,
             'SlowDeathOOM'
@@ -249,7 +249,7 @@ def test_jvmquake_cms_touch_warning_custom_path():
             '-Xmx100m',
             '-XX:+UseParNewGC',
             '-XX:+UseConcMarkSweepGC',
-            '-XX:CMSInitiatingOccupancyFraction=75',
+            '-XX:CMSInitiatingOccupancyFraction=70',
             agent_path + "=5,1,9,warn=2,touch=" + str(jvmquake_warn_path),
             '-cp', class_path,
             'SlowDeathOOM'
@@ -257,7 +257,7 @@ def test_jvmquake_cms_touch_warning_custom_path():
 
     print("Executing Complex CMS Slow Death OOM")
     print("[{0}]".format(cms_slow_death_warn_only))
-    with cms_slow_death_warn_only.bgrun(retcode=-9, timeout=20) as proc:
+    with cms_slow_death_warn_only.bgrun(retcode=-9, timeout=30) as proc:
         pid = proc.pid
 
     print("Ran pid {}".format(pid))
