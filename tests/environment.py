@@ -25,6 +25,8 @@ JAVA_HOME = os.environ.get('JAVA_HOME')
 assert JAVA_HOME is not None
 
 # Java 9 and 11 removed a bunch of GC flags
+# Then Java 14 removed CMS
+# Then ZGC was added in 15
 JAVA_MAJOR_VERSION = int(os.environ.get('JAVA_MAJOR_VERSION', '8'))
 
 AGENT_DIR = os.environ.get('AGENT_DIR', Path(os.getcwd(), 'build').as_posix())

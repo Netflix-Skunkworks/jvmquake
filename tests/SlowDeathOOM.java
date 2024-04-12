@@ -15,28 +15,28 @@
  */
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
+
 
 public final class SlowDeathOOM
 {
     @SuppressWarnings("InfiniteLoopStatement")
     public static void main(String[] args)
     {
+        Random random = new Random();
         List<Object> list = new ArrayList<>();
         double cmfZone = 0.90 * Runtime.getRuntime().maxMemory();
-        System.out.println(String.format(
-            "triggering OutOfMemory by allocating %.2f bytes",
-            cmfZone
-        ));
+        System.out.printf("triggering OutOfMemory by allocating %.2f bytes\n", cmfZone);
         try {
             while (true) {
                 byte[] bytes = new byte[8096];
                 list.add(bytes);
                 if ((double)(list.size() * 8096) > cmfZone)
-                    list.remove(0);
+                    list.remove(random.nextInt(list.size()));
             }
         }
         catch (Exception t) {
-            System.out.println(t.toString());
+            System.out.println(t);
         }
         System.out.println("final list size: " + list.size());
     }

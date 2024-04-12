@@ -78,6 +78,17 @@ test_jammy_openjdk11: JAVA_VERSION=11
 test_jammy_openjdk11: TEST_NAME=test_jammy_openjdk11
 test_jammy_openjdk11: test_ubuntu_with_openjdk
 
+test_jammy_openjdk17: UBUNTU_VERSION=22.04
+test_jammy_openjdk17: JAVA_VERSION=17
+test_jammy_openjdk17: TEST_NAME=test_jammy_openjdk17
+test_jammy_openjdk17: test_ubuntu_with_openjdk
+
+test_jammy_openjdk21: UBUNTU_VERSION=22.04
+test_jammy_openjdk21: JAVA_VERSION=17
+test_jammy_openjdk21: TEST_NAME=test_jammy_openjdk17
+test_jammy_openjdk21: test_ubuntu_with_openjdk
+
+
 test_ubuntu_with_openjdk: build_deb_in_docker
 	docker build -f dockerfiles/test/Dockerfile.ubuntu --build-arg UBUNTU_VERSION=$(UBUNTU_VERSION) --build-arg JAVA_VERSION=$(JAVA_VERSION) . -t jolynch/jvmquake:$(TEST_NAME)
 	docker build -f dockerfiles/test/Dockerfile.ubuntu.minimal --build-arg UBUNTU_VERSION=$(UBUNTU_VERSION) --build-arg JAVA_VERSION=$(JAVA_VERSION) . -t jolynch/jvmquake:$(TEST_NAME)_minimal
