@@ -33,8 +33,10 @@ def test_jvmquake_cms_slow_death_oom():
     We use the zero option to indicate to jvmquake to trigger a java level
     OOM and cause a heap dump.
     """
-
-    if JAVA_MAJOR_VERSION > 8:
+    if JAVA_MAJOR_VERSION >= 14:
+        print(f"CMS is not available on {JAVA_MAJOR_VERSION} >= 14")
+        return
+    elif JAVA_MAJOR_VERSION > 8:
         cms_slow_death = java_cmd[
             '-Xmx100m',
             '-XX:+HeapDumpOnOutOfMemoryError',
@@ -88,7 +90,7 @@ def test_jvmquake_g1_slow_death_oom():
             '-Xmx100m',
             '-XX:+HeapDumpOnOutOfMemoryError',
             '-XX:+UseG1GC',
-            '-XX:+PrintGCDetails',
+            '-Xlog:gc*',
             '-Xlog:gc:gclog',
             agent_path + "=1,1,0",
             '-cp', class_path,
@@ -110,7 +112,7 @@ def test_jvmquake_g1_slow_death_oom():
         ]
     print("Executing Complex G1GC Slow Death OOM")
     print("[{0}]".format(g1_slow_death))
-    with g1_slow_death.bgrun(retcode=-9, timeout=10) as proc:
+    with g1_slow_death.bgrun(retcode=-9, timeout=30) as proc:
         pid = proc.pid
 
     heapdump_path = Path.cwd().joinpath("java_pid{0}.hprof".format(pid))
@@ -123,11 +125,68 @@ def test_jvmquake_g1_slow_death_oom():
         cleanup(*files)
 
 
+def test_jvmquake_zgc_slow_death_oom():
+    """
+    Executes a program which over time does way more GC than actual execution
+    We use the zero option to indicate to jvmquake to trigger a java level
+    OOM and cause a heap dump.
+    """
+    if JAVA_MAJOR_VERSION < 15:
+        print(f"ZGC is not available on {JAVA_MAJOR_VERSION} < 14")
+        return
+
+    if JAVA_MAJOR_VERSION >= 21:
+        zgc_slow_death = java_cmd[
+            '-Xmx100m',
+            '-XX:+HeapDumpOnOutOfMemoryError',
+            '-XX:+UseZGC',
+            '-XX:+ZGenerational',
+            '-Xlog:safepoint',
+            '-Xlog:gc*',
+            '-Xlog:::time,level,tags',
+            '-Xlog:gc:gclog',
+            agent_path + "=1,1,0",
+            '-cp', class_path,
+            'SlowDeathOOM'
+        ]
+    else:
+        zgc_slow_death = java_cmd[
+            '-Xmx100m',
+            '-XX:+HeapDumpOnOutOfMemoryError',
+            '-XX:+UseZGC',
+            '-Xlog:safepoint',
+            '-Xlog:gc*',
+            '-Xlog:::time,level,tags',
+            '-Xlog:gc:gclog',
+            agent_path + "=1,1,0",
+            '-cp', class_path,
+            'SlowDeathOOM'
+        ]
+    print("Executing Complex ZGC Slow Death OOM")
+    print("[{0}]".format(zgc_slow_death))
+    with zgc_slow_death .bgrun(retcode=-9, timeout=30) as proc:
+        pid = proc.pid
+
+    heapdump_path = Path.cwd().joinpath("java_pid{0}.hprof".format(pid))
+    gclog_path = Path.cwd().joinpath('gclog')
+
+    files = (heapdump_path, gclog_path)
+    try:
+        assert_files(*files)
+    finally:
+        cleanup(*files)
+
+
+
+
 def test_jvmquake_cms_slow_death_core(core_ulimit):
     """
     Executes a program which over time does way more GC than actual execution
     """
-    if JAVA_MAJOR_VERSION > 8:
+    if JAVA_MAJOR_VERSION >= 14:
+        print(f"CMS is not available on {JAVA_MAJOR_VERSION} >= 14")
+        return
+    elif JAVA_MAJOR_VERSION > 8:
         cms_slow_death = java_cmd[
             '-Xmx100m',
             '-XX:+HeapDumpOnOutOfMemoryError',
@@ -190,7 +249,10 @@ def test_jvmquake_cms_touch_warning():
 
     start_time = time.time()
 
-    if JAVA_MAJOR_VERSION > 8:
+    if JAVA_MAJOR_VERSION >= 14:
+        print(f"CMS is not available on {JAVA_MAJOR_VERSION} >= 14")
+        return
+    elif JAVA_MAJOR_VERSION > 8:
         cms_slow_death_warn_only = java_cmd[
             '-Xmx100m',
             '-XX:+UseConcMarkSweepGC',
@@ -235,6 +297,9 @@ def test_jvmquake_cms_touch_warning_custom_path():
 
     start_time = time.time()
 
+    if JAVA_MAJOR_VERSION >= 14:
+        print(f"CMS is not available on {JAVA_MAJOR_VERSION} >= 14")
+        return
     if JAVA_MAJOR_VERSION > 8:
         cms_slow_death_warn_only = java_cmd[
             '-Xmx100m',

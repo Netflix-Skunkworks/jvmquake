@@ -90,8 +90,10 @@ def test_jvm_cms_slow_death_oom():
 
     In this case -XX:GCTimeLimit and -XX:GCHeapFreeLimit do squat
     """
-
-    if JAVA_MAJOR_VERSION > 8:
+    if JAVA_MAJOR_VERSION >= 14:
+        print(f"CMS is not available on {JAVA_MAJOR_VERSION} >= 14")
+        return
+    elif JAVA_MAJOR_VERSION > 8:
         cms_slow_death = java_cmd[
             '-Xmx100m',
             '-XX:+UseConcMarkSweepGC',
@@ -136,3 +138,28 @@ def test_jvm_g1_slow_death_oom():
     print("[{0}]".format(g1_slow_death))
     with (pytest.raises(plumbum.commands.processes.ProcessTimedOut)):
         g1_slow_death.run(retcode=3, timeout=10)
+
+@pytest.mark.skip(reason="ZGC just ooms immediately")
+def test_jvm_zgc_slow_death_oom():
+    """
+    Executes a program which over time does way more GC than actual execution
+
+    In this case -XX:GCTimeLimit and -XX:GCHeapFreeLimit do squat for ZGC
+    """
+    if JAVA_MAJOR_VERSION < 21:
+        print(f"ZGC+generation is not available on {JAVA_MAJOR_VERSION} < 21")
+        return
+
+    zgc_slow_death = java_cmd[
+        '-Xmx100m',
+        '-XX:+UseZGC',
+        '-XX:+ZGenerational',
+        '-XX:GCTimeLimit=20',
+        '-XX:GCHeapFreeLimit=80',
+        '-cp', class_path,
+        'SlowDeathOOM'
+    ]
+    print("Executing Complex ZGC Slow Death OOM")
+    print("[{0}]".format(zgc_slow_death))
+    with (pytest.raises(plumbum.commands.processes.ProcessTimedOut)):
+        zgc_slow_death.run(retcode=3, timeout=10)

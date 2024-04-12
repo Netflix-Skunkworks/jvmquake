@@ -255,7 +255,7 @@ threads, gcing too much, etc) which you can run if you have a `jdk`, `tox` and
 ```bash
 # Run the test suite which uses tox, pytest, and plumbum under the hood
 # to run jvmquake through numerous difficult failure modes
-JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/ make test
+JAVA_MAJOR_VERSION=8 JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64/ make test
 ```
 
 If you have docker you can also run specific environment tests that bundle all
@@ -273,15 +273,19 @@ handles.
 ## Automated Tests
 
 We currently [test](.github/workflows/ci.yml) every commit and the released
-`.so` generated with OpenJDK 8 against the following platforms:
+`.so` generated with Java 8 against the following platforms and distributions:
 
-* Ubuntu Xenial with OpenJDK8
-* Ubuntu Bionic with OpenJDK8
-* Ubuntu Bionic with OpenJDK11
-* Ubuntu Bionic with Zulu8
-* Ubuntu Bionic with Zulu11
-* Ubuntu Focal with OpenJDK8
-* Ubuntu Focal with OpenJDK11
-* Centos7 with OpenJDK8
+### Ubuntu Jammy(22.04)
+Verified for Java 8, 11, 17, 21 against openjdk (temurin), zulu and corretto
+
+### Ubuntu Bionic (20.04)
+Verified for Java 8, 11, 17, 21 against openjdk (temurin), zulu and corretto
+
+### Centos7
+Verified for Java 8 against openjdk
+
+### Other Architectures
+We do not test against ARM or Windows. `jvmquake` probably still works fine
+if compiled on the same platform, but it is not tested.
 
 ![Build Status](https://github.com/Netflix-Skunkworks/jvmquake/actions/workflows/ci.yml/badge.svg)
