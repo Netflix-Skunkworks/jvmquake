@@ -8,5 +8,4 @@ WORKDIR /work
 
 COPY src/ /work
 
-ENV JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
-RUN BUILD=build make
+RUN JAVA_HOME="/usr/lib/jvm/java-8-openjdk-$(dpkg --print-architecture)" BUILD=build make

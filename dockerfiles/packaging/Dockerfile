@@ -7,6 +7,7 @@ RUN apt-get install -y debhelper
 WORKDIR /work/packaging
 
 COPY packaging /work/packaging
-COPY build/libjvmquake-linux-x86_64.so /work/packaging/libjvmquake.so
+COPY build /work/build
+RUN cp "/work/build/libjvmquake-linux-$(uname -m).so" /work/packaging/libjvmquake.so
 
 CMD ["dpkg-buildpackage", "-us", "-uc"]
