@@ -290,10 +290,7 @@ We currently [test](.github/workflows/ci.yml) every commit and the released
 ### Ubuntu Jammy(22.04)
 Verified for Java 8, 11, 17, 21 against openjdk (temurin), zulu and corretto
 
-### Ubuntu Bionic (20.04)
-Verified for Java 8, 11, 17, 21 against openjdk (temurin), zulu and corretto
-
-### Centos7
+### CentOS Stream 9
 Verified for Java 8 against openjdk
 
 ### Other Architectures
