@@ -1,6 +1,6 @@
-ARG CENTOS_VERSION=7
+ARG CENTOS_VERSION=stream9
 
-FROM centos:$CENTOS_VERSION as builder
+FROM quay.io/centos/centos:$CENTOS_VERSION as builder
 ARG JAVA_VERSION=1.8.0
 
 RUN yum update -y
@@ -12,12 +12,12 @@ WORKDIR /work
 COPY . /work
 RUN make java_test_targets
 
-FROM centos:$CENTOS_VERSION
+FROM quay.io/centos/centos:$CENTOS_VERSION
 ARG JAVA_VERSION=1.8.0
 
 RUN yum update -y
 RUN yum install -y java-$JAVA_VERSION-openjdk-headless
-RUN yum install -y python3
+RUN yum install -y python3 python3-pip
 
 RUN python3 -m pip install pip --upgrade
 RUN python3 -m pip install tox

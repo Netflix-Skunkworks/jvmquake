@@ -108,6 +108,6 @@ test_ubuntu_with_zulu: build_deb_in_docker
 
 # CentOS builds just test with the .so file
 
-test_centos7_openjdk8: build_in_docker
-	docker build -f dockerfiles/test/Dockerfile.centos --build-arg CENTOS_VERSION=7 --build-arg JAVA_VERSION=1.8.0 . -t jolynch/jvmquake:$@
+test_centos9_openjdk8: build_in_docker
+	docker build -f dockerfiles/test/Dockerfile.centos --build-arg CENTOS_VERSION=stream9 --build-arg JAVA_VERSION=1.8.0 . -t jolynch/jvmquake:$@
 	docker run -e JAVA_MAJOR_VERSION=8 --ulimit nproc=32768:32768 --rm -v $(shell pwd)/build/:/work/build/ jolynch/jvmquake:$@
