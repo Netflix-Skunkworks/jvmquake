@@ -79,7 +79,7 @@ def test_jvmquake_cms_slow_death_oom():
         cleanup(*files)
 
 
-def test_jvmquake_g1_slow_death_oom():
+def test_jvmquake_g1_slow_death_oom(tmp_path):
     """
     Executes a program which over time does way more GC than actual execution
     We use the zero option to indicate to jvmquake to trigger a java level
@@ -112,8 +112,10 @@ def test_jvmquake_g1_slow_death_oom():
         ]
     print("Executing Complex G1GC Slow Death OOM")
     print("[{0}]".format(g1_slow_death))
-    with g1_slow_death.bgrun(retcode=-9, timeout=30) as proc:
-        pid = proc.pid
+    agent_log = tmp_path / 'jvmquake.log'
+    with agent_log.open('w') as stderr:
+        with g1_slow_death.bgrun(retcode=-9, timeout=30, stderr=stderr) as proc:
+            pid = proc.pid
 
     heapdump_path = Path.cwd().joinpath("java_pid{0}.hprof".format(pid))
     gclog_path = Path.cwd().joinpath('gclog')
@@ -121,6 +123,7 @@ def test_jvmquake_g1_slow_death_oom():
     files = (heapdump_path, gclog_path)
     try:
         assert_files(*files)
+        assert 'Excessive GC: notifying killer thread' in agent_log.read_text()
     finally:
         cleanup(*files)
 

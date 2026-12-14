@@ -55,11 +55,10 @@ Also naturally these do nothing when you are in the "grey" failure mode of CMF.
 
 There are also some options that are supposed to control GC overhead:
 
-* `GCHeapFreeLimit`, `GCTimeLimit` and `+UseGCOverheadLimit`. These options
-are supposed to cause an OOM in the case where we are not collecting enough
-memory, or are spending too much time in GC. However in practice I've never
-been able to get these to work well, and `GCOverheadLimit` is afaik only
-supported in CMS.
+* `GCHeapFreeLimit`, `GCTimeLimit` and `+UseGCOverheadLimit` can cause an OOM
+when GC overhead is high and free heap is low. Support depends on the collector
+and JDK version: G1 support was added in JDK 26 and backported to some update
+releases. These options do not catch every form of excessive GC.
 
 **TLDR**: In my experience these JVM flags are **hard to tune** and **only
 sometimes work** if they work at all, and often are limited to a subset of JVMs
