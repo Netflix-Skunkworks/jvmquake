@@ -120,11 +120,15 @@ def test_jvm_cms_slow_death_oom():
         cms_slow_death.run(retcode=3, timeout=10)
 
 
+@pytest.mark.skipif(
+    JAVA_MAJOR_VERSION >= 21,
+    reason="G1 may terminate instead of timing out on JDK 21+",
+)
 def test_jvm_g1_slow_death_oom():
     """
     Executes a program which over time does way more GC than actual execution
 
-    In this case -XX:GCTimeLimit and -XX:GCHeapFreeLimit do squat for G1GC
+    Older G1 implementations can keep running despite the GC overhead limits.
     """
     g1_slow_death = java_cmd[
         '-Xmx100m',
