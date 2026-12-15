@@ -1,3 +1,11 @@
+jvmquake (1.1.0) unstable; urgency=medium
+
+  * Build Debian packages for amd64 and arm64 on Ubuntu 22.04.
+  * Add JDK 25 to the test matrix.
+  * Fix G1 GC tests on JDK 21 and 25.
+
+ -- Joe Lee <joelee@netflix.com>  Tue, 15 Dec 2026 00:06:56 +0000
+
 jvmquake (1.0) unstable; urgency=medium
 
   * Initial debian packaging
